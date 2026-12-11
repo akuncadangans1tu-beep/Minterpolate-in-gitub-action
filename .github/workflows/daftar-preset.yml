@@ -1,0 +1,22 @@
+name: 📚 Lihat daftar preset (tanpa proses video)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg (Ubuntu)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Tampilkan katalog
+        env:
+          PRESET: list
+        run: bash scripts/interpolate.sh
